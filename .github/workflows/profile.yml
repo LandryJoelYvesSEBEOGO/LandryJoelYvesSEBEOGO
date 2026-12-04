@@ -1,0 +1,52 @@
+name: Profile
+
+# Redraws every profile image and the README from profile/profile.yml.
+# Every 6 hours (fresh stats), by hand (Actions > Profile > Run workflow), or when the config/engine changes.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "profile/profile.yml"
+      - "profile/engine/**"
+      - ".github/workflows/profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install "fonttools>=4.40" "pyyaml>=6"
+
+      - name: Generate
+        run: python profile/engine/generate.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+
+      - name: Commit
+        run: |
+          if [ -z "$(git status --porcelain -- profile README.md)" ]; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A profile README.md
+          git commit -m "profile: refresh images"
+          git push

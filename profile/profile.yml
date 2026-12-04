@@ -1,0 +1,116 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Everything on your GitHub profile comes from this file.
+#  Edit a line, push, and the Action redraws the images + README.
+#  Local run:  pip install fonttools pyyaml  &&  python profile/engine/generate.py
+# ─────────────────────────────────────────────────────────────────────────────
+
+user: LandryJoelYvesSEBEOGO          # GitHub login (stats are read from it)
+name: landry sebeogo                 # big name in the hero terminal
+role: machine learning engineer · data scientist · morocco
+
+links:
+  linkedin: https://www.linkedin.com/in/sebeogolandry/
+  email: sebeogojoel@gmail.com
+  website: https://yourfreelance.framer.website/
+
+# Hero terminal: one "epoch" per skill area. The loss curve on the right
+# goes down as the epochs run. Keep each skill under ~22 characters.
+epochs:
+  - { skill: "data · statistics", loss: 0.912 }
+  - { skill: "computer vision · GANs", loss: 0.384 }
+  - { skill: "NLP · transformers", loss: 0.147 }
+  - { skill: "RAG · agents · AWS", loss: 0.041 }
+status_line: "converged → open to freelance & full-time"
+
+about: >-
+  I turn messy data and research papers into models that ship. Most of my work sits where
+  deep learning meets a real constraint: medical images with almost no labels, a GAN
+  thesis due in two weeks, a city crossroads that needs to count cars in real time.
+  I implement architectures from the paper when no code exists, train them patiently,
+  and explain every layer to the people who rely on them.
+
+# Case studies, written with the STAR method (Situation · Action · Result).
+# Keep each sentence short: the card truncates after 2 lines per field.
+# 'repo' links the card to a repository (optional).
+cases:
+  - tag: "medical imaging · startup · 6 months"
+    title: "Semi-supervised annotation and inpainting for obstetric ultrasound"
+    situation: "DeepEcho builds AI support for obstetric scans; manual annotation was slow and expensive."
+    action: "Implemented semi-supervised labelling and inpainting models from scratch, straight from the papers."
+    result: "Delivered fully remote and autonomous, with twice-weekly reviews to steer each run."
+    metric: "5–7 days"
+    metric_label: "per training run, so every run was planned"
+  - tag: "computer vision · freelance · 2 weeks"
+    title: "Reconstructing damaged images with SRGAN, ESRGAN and ProGAN"
+    situation: "A PhD client needed three GAN reconstruction models, working and understood, in two weeks."
+    action: "Built and trained all three, walked through each architecture and metric, funded extra GPU time."
+    result: "Good scores on every model and a client who praised the commitment."
+    metric: "3 GANs"
+    metric_label: "implemented and explained in 2 weeks"
+    repo: Image-Reconstruction-and-Generation-using-GANs-Models
+  - tag: "NLP · research · 6+ months"
+    title: "Fusing semantics and structure: RoBERTa + Graph Transformer"
+    situation: "Goal: a sentiment model that is both novel and competitive with established baselines."
+    action: "Designed a hybrid joining RoBERTa embeddings with a graph transformer over sentence structure."
+    result: "Written up as a scientific paper following standard publication conventions."
+    metric: "1 paper"
+    metric_label: "hybrid architecture, end to end"
+  - tag: "medical AI · freelance · thesis"
+    title: "Weakly supervised deep learning for ultrasound analysis"
+    situation: "A thesis client had medical images but very few labels to train on."
+    action: "Built and trained weakly supervised CV models in deliver, feedback, improve cycles."
+    result: "Implementation and LaTeX thesis delivered; feedback used to sharpen the analysis."
+    metric: "few labels"
+    metric_label: "weak supervision instead of full annotation"
+    repo: Weakly-supervised-models-Vs-Fully-supervised-models-for-Breast-Cancer-detection
+  - tag: "computer vision · team lead · PLBD"
+    title: "Adaptive traffic lights for Casablanca crossroads"
+    situation: "Congestion: green-light time should follow the real number of cars on each axis."
+    action: "Led a team of five, built YOLO vehicle counting, then paused it to unblock the prototype."
+    result: "Working prototype presented to a jury of faculty and administration."
+    metric: "5"
+    metric_label: "people led, one working prototype"
+    repo: Cars-detections-and-Traffic-light-management
+  - tag: "data engineering · freelance"
+    title: "Live competitor pricing for a car-rental company"
+    situation: "The client wanted competitor rental prices in near real time."
+    action: "Built resilient scrapers with proxy rotation and polite pacing, then parsed pages through an API."
+    result: "One price feed across around ten competitor sites instead of manual checks."
+    metric: "~10"
+    metric_label: "competitor sites in one feed"
+    repo: Automated-AI-Web-scraper
+
+# Stack. 'icon' is a Simple Icons slug (https://simpleicons.org). Leave it out
+# and the tool gets a neutral badge with its initial.
+stack:
+  - name: Languages
+    tools:
+      - { name: Python, icon: python }
+      - { name: SQL, icon: postgresql }
+      - { name: TypeScript, icon: typescript }
+      - { name: LaTeX, icon: latex }
+  - name: Deep learning
+    tools:
+      - { name: PyTorch, icon: pytorch }
+      - { name: TensorFlow, icon: tensorflow }
+      - { name: Hugging Face, icon: huggingface }
+      - { name: OpenCV, icon: opencv }
+      - { name: YOLO }
+      - { name: scikit-learn, icon: scikitlearn }
+  - name: GenAI
+    tools:
+      - { name: LangChain, icon: langchain }
+      - { name: LangGraph }
+      - { name: RAG }
+  - name: Data & MLOps
+    tools:
+      - { name: pandas, icon: pandas }
+      - { name: Spark, icon: apachespark }
+      - { name: Docker, icon: docker }
+      - { name: FastAPI, icon: fastapi }
+      - { name: AWS Lambda }
+      - { name: Git, icon: git }
+
+# Languages left out of the language bar. Notebooks are excluded because their
+# outputs (images, logs) would make them look like 95 % of your code.
+exclude_languages: [Jupyter Notebook, HTML, CSS, Dockerfile]
